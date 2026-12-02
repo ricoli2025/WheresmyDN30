@@ -5,33 +5,21 @@ const VOYAGE_START = "2026-10-16T00:00:00Z";
 const SHANGHAI_ETA = new Date("2026-12-05T00:00:00Z");
 
 const ports = [
-  { id: "piraeus", name: "比雷埃夫斯", en: "Piraeus", code: "GRPIR", lat: 37.942, lon: 23.635, eta: "10/16", etd: "10/19", etaISO: "2026-10-16", etdISO: "2026-10-19", offset: [10, 10], anchor: "left" },
-  { id: "fos", name: "福斯", en: "Fos-sur-Mer", code: "FRFOS", lat: 43.395, lon: 4.884, eta: "10/23", etd: "10/25", etaISO: "2026-10-23", etdISO: "2026-10-25", offset: [-12, -25], anchor: "right" },
-  { id: "genoa", name: "热那亚", en: "Genoa", code: "ITGOA", lat: 44.405, lon: 8.925, eta: "10/28", etd: "11/01", etaISO: "2026-10-28", etdISO: "2026-11-01", offset: [12, -25], anchor: "left" },
-  { id: "valencia", name: "瓦伦西亚", en: "Valencia", code: "ESVLC", lat: 39.4317, lon: -0.3183, eta: "11/04", etd: "11/07", etaISO: "2026-11-04", etdISO: "2026-11-07", offset: [14, 18], anchor: "left" },
-  { id: "suez", name: "苏伊士运河", en: "Suez Canal", code: "EGSUZ", lat: 30.45, lon: 32.35, eta: "11/12", etd: "11/12", etaISO: "2026-11-12", etdISO: "2026-11-12", offset: [12, -12], anchor: "left" },
-  { id: "singapore", name: "新加坡", en: "Singapore", code: "SGSIN", lat: 1.264, lon: 103.84, eta: "11/26", etd: "11/27", etaISO: "2026-11-26", etdISO: "2026-11-27", offset: [12, 12], anchor: "left" },
-  { id: "qingdao", name: "青岛", en: "Qingdao", code: "CNQDG", lat: 36.067, lon: 120.25, eta: "12/03", etd: "12/04", etaISO: "2026-12-03", etdISO: "2026-12-04", offset: [-10, -25], anchor: "right" },
-  { id: "shanghai", name: "上海", en: "Shanghai", code: "CNSHA", lat: 31.23, lon: 121.5, eta: "12/05", etd: "12/07", etaISO: "2026-12-05", etdISO: "2026-12-07", offset: [14, -12], anchor: "left" },
-  { id: "ningbo", name: "宁波", en: "Ningbo", code: "CNNGB", lat: 29.87, lon: 121.85, eta: "12/07", etd: "12/08", etaISO: "2026-12-07", etdISO: "2026-12-08", offset: [14, 8], anchor: "left" },
-  { id: "kaohsiung", name: "高雄", en: "Kaohsiung", code: "TWKHH", lat: 22.61, lon: 120.29, eta: "12/10", etd: "12/11", etaISO: "2026-12-10", etdISO: "2026-12-11", offset: [-14, -20], anchor: "right" },
-  { id: "hongkong", name: "香港", en: "Hong Kong", code: "HKHKG", lat: 22.29, lon: 114.15, eta: "12/12", etd: "12/13", etaISO: "2026-12-12", etdISO: "2026-12-13", offset: [-14, 22], anchor: "right" },
-  { id: "yantian", name: "盐田", en: "Yantian", code: "CNYTN", lat: 22.58, lon: 114.28, eta: "12/13", etd: "12/14", etaISO: "2026-12-13", etdISO: "2026-12-14", offset: [14, -24], anchor: "left" }
+  { id: "piraeus", name: "比雷埃夫斯", en: "Piraeus", code: "GRPIR", lat: 37.94, lon: 23.62, eta: "10/16", etd: "10/19", etaISO: "2026-10-16", etdISO: "2026-10-19", offset: [10, 10], anchor: "left" },
+  { id: "fos", name: "福斯", en: "Fos-sur-Mer", code: "FRFOS", lat: 43.34, lon: 4.78, eta: "10/23", etd: "10/25", etaISO: "2026-10-23", etdISO: "2026-10-25", offset: [-12, -25], anchor: "right" },
+  { id: "genoa", name: "热那亚", en: "Genoa", code: "ITGOA", lat: 44.4, lon: 8.92, eta: "10/28", etd: "11/01", etaISO: "2026-10-28", etdISO: "2026-11-01", offset: [12, -25], anchor: "left" },
+  { id: "valencia", name: "瓦伦西亚", en: "Valencia", code: "ESVLC", lat: 39.44, lon: -0.28, eta: "11/04", etd: "11/07", etaISO: "2026-11-04", etdISO: "2026-11-07", offset: [14, 18], anchor: "left" },
+  { id: "suez", name: "苏伊士运河", en: "Suez Canal", code: "EGSUZ", lat: 29.98, lon: 32.56, eta: "11/12", etd: "11/12", etaISO: "2026-11-12", etdISO: "2026-11-12", offset: [12, -12], anchor: "left" },
+  { id: "singapore", name: "新加坡", en: "Singapore", code: "SGSIN", lat: 1.22, lon: 103.82, eta: "11/26", etd: "11/27", etaISO: "2026-11-26", etdISO: "2026-11-27", offset: [12, 12], anchor: "left" },
+  { id: "qingdao", name: "青岛", en: "Qingdao", code: "CNQDG", lat: 36.02, lon: 120.28, eta: "12/03", etd: "12/04", etaISO: "2026-12-03", etdISO: "2026-12-04", offset: [-10, -25], anchor: "right" },
+  { id: "shanghai", name: "上海", en: "Shanghai", code: "CNSHA", lat: 31.36, lon: 121.64, eta: "12/05", etd: "12/07", etaISO: "2026-12-05", etdISO: "2026-12-07", offset: [14, -12], anchor: "left" },
+  { id: "ningbo", name: "宁波", en: "Ningbo", code: "CNNGB", lat: 29.9, lon: 121.98, eta: "12/07", etd: "12/08", etaISO: "2026-12-07", etdISO: "2026-12-08", offset: [14, 8], anchor: "left" },
+  { id: "kaohsiung", name: "高雄", en: "Kaohsiung", code: "TWKHH", lat: 22.56, lon: 120.24, eta: "12/10", etd: "12/11", etaISO: "2026-12-10", etdISO: "2026-12-11", offset: [-14, -20], anchor: "right" },
+  { id: "hongkong", name: "香港", en: "Hong Kong", code: "HKHKG", lat: 22.22, lon: 114.16, eta: "12/12", etd: "12/13", etaISO: "2026-12-12", etdISO: "2026-12-13", offset: [-14, 22], anchor: "right" },
+  { id: "yantian", name: "盐田", en: "Yantian", code: "CNYTN", lat: 22.56, lon: 114.28, eta: "12/13", etd: "12/14", etaISO: "2026-12-13", etdISO: "2026-12-14", offset: [14, -24], anchor: "left" }
 ];
 
-const legWaypoints = {
-  "piraeus-fos": [[37.2, 21.5], [37.6, 16.2], [36.4, 15.5], [36.4, 12.5], [37.5, 10.5], [38.2, 9.5], [38.3, 6.5], [40.3, 4.8], [42.4, 4.9]],
-  "fos-genoa": [[42.9, 6.2], [43.1, 7.8]],
-  "genoa-valencia": [[42.6, 8.1], [41.1, 5.3], [39.9, 1.7]],
-  "valencia-suez": [[38.7, 0.2], [37.4, 2.8], [37.3, 6.5], [37.6, 10.8], [36.7, 13], [36, 17], [34.5, 22], [32.8, 27.5], [31.6, 31.5], [31.3, 32.32], [30.8, 32.34]],
-  "suez-singapore": [[29.95, 32.55], [28.4, 33.4], [26, 35.2], [23.5, 36.8], [20.5, 38.4], [17.3, 40.1], [14.5, 41.8], [12.6, 43.4], [12.2, 44.8], [12.5, 47.5], [12.5, 51.5], [11.5, 52.5], [8, 55], [5.4, 60], [5.7, 68], [6, 75], [5.7, 80.4], [5.8, 85], [6, 91], [6.2, 95.2], [6, 98], [5, 99.5], [3.5, 100.5], [2.5, 101.2], [1.8, 102.5], [1.3, 102.8], [0.9, 103.2], [1.15, 103.6]],
-  "singapore-qingdao": [[0.7, 104.8], [0.6, 105.5], [1.2, 106.2], [3.2, 106.8], [7, 107.2], [12, 110], [17, 112], [20, 115], [22.2, 117], [23.5, 119], [24.5, 120], [25.5, 120.5], [26.5, 121], [28.2, 122], [31.2, 123], [33.4, 122.8], [35.1, 121.5]],
-  "qingdao-shanghai": [[34.7, 121.4], [33, 122.1], [31.8, 122.4], [31.6, 122.4], [31.45, 121.9]],
-  "shanghai-ningbo": [[31.3, 122.7], [30.5, 123.3], [29.6, 123], [29.3, 122.5], [29.55, 121.95], [29.75, 122.05]],
-  "ningbo-kaohsiung": [[28.2, 122], [26.3, 121.3], [24.6, 120.4], [23.3, 119.5], [22.6, 119.8]],
-  "kaohsiung-hongkong": [[22.2, 119.3], [22.1, 117.2]],
-  "hongkong-yantian": [[22.25, 114.5], [22.42, 114.55]]
-};
+const legWaypoints = SEA_ROUTES;
 
 const lastKnown = {
   geometry: { coordinates: [-0.3183217, 39.43166] },
@@ -497,10 +485,8 @@ async function fetchLatestPosition() {
 }
 
 function aisGapBridge(from, to) {
-  if (from && to && from[0] < 39 && to[0] > 41 && from[1] > 10 && to[1] < 7) {
-    return [[38.1, 10.3], [38.5, 8], [39.7, 6.7], [41.2, 5.9]];
-  }
-  return [];
+  if (!from || !to) return [];
+  return routePathBetween(from, to).slice(1, -1);
 }
 
 async function fetchTrack() {
