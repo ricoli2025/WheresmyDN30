@@ -53,6 +53,7 @@ const STALE_MINUTES = 180;
 let actualCoordinates = [];
 let actualSegments = [];
 let following = false;
+let routeGeometryLocked = false;
 let socket;
 let reconnectTimer;
 let reconnectAttempts = 0;
@@ -197,6 +198,7 @@ function routePathAhead(from) {
 }
 
 function updateFutureRoute() {
+  if (routeGeometryLocked) return;
   if (estimatedPosition) {
     futureLine.setLatLngs(routePathAhead(estimatedPosition));
     return;
@@ -306,7 +308,7 @@ function applyEstimate() {
   estimatedPosition = estimate ? estimate.position : null;
   estimatedSeen = estimate ? estimate.baseTime : null;
   estimatedPort = estimate?.pendingPort || null;
-  estimateLine.setLatLngs(estimatedPosition && shipPosition ? routePathBetween(shipPosition, estimatedPosition) : []);
+  if (!routeGeometryLocked) estimateLine.setLatLngs(estimatedPosition && shipPosition ? routePathBetween(shipPosition, estimatedPosition) : []);
   if (!shipMarker) return;
   const element = shipMarker.getElement();
   const caption = element?.querySelector(".ship-caption");
@@ -367,15 +369,17 @@ function normalizePosition(feature, cached = false) {
     setShipHeading(heading);
   }
 
-  if (!actualCoordinates.length) {
-    actualCoordinates = [shipPosition];
-    actualSegments = [actualCoordinates];
-  } else {
-    const last = actualCoordinates[actualCoordinates.length - 1];
-    if (map.distance(last, shipPosition) > 20) actualCoordinates.push(shipPosition);
-    else actualCoordinates[actualCoordinates.length - 1] = shipPosition;
+  if (!routeGeometryLocked) {
+    if (!actualCoordinates.length) {
+      actualCoordinates = [shipPosition];
+      actualSegments = [actualCoordinates];
+    } else {
+      const last = actualCoordinates[actualCoordinates.length - 1];
+      if (map.distance(last, shipPosition) > 20) actualCoordinates.push(shipPosition);
+      else actualCoordinates[actualCoordinates.length - 1] = shipPosition;
+    }
+    actualLine.setLatLngs(actualSegments);
   }
-  actualLine.setLatLngs(actualSegments);
 
   updatePositionPanel(props, cached);
   updatePortStates();
@@ -619,6 +623,7 @@ async function init() {
   await Promise.allSettled([fetchLatestPosition(), fetchTrack()]);
   applyEstimate();
   updateFreshness();
+  routeGeometryLocked = true;
   document.getElementById("map-loading").classList.add("is-hidden");
   setTimeout(() => document.getElementById("map-loading").remove(), 400);
   connectStream();
