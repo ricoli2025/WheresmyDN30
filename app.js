@@ -22,8 +22,8 @@ const ports = [
 const legWaypoints = SEA_ROUTES;
 
 const lastKnown = {
-  geometry: { coordinates: [120.28, 36.02] },
-  properties: { mmsi: MMSI, name: "OOCL HONG KONG", near: "Qingdao, China", seen: "2026-12-03T11:46:03Z", sog: 0, draught: 11.5, nav_status: 5, source: "port-arrival", recordType: "港口到港记录", noEstimate: true }
+  geometry: { coordinates: [-0.3183217, 39.43166] },
+  properties: { mmsi: MMSI, name: "OOCL HONG KONG", near: "Valencia, Spain", seen: "2026-11-05T06:27:54Z", sog: 0, cog: 230.9, heading: 113, draught: 11.7, nav_status: 5, source: "aishub" }
 };
 
 const navStates = {
@@ -267,7 +267,7 @@ function routePathBetween(from, to) {
 }
 
 function computeEstimate() {
-  if (!shipPosition || !shipSeen || vesselState.noEstimate) return null;
+  if (!shipPosition || !shipSeen) return null;
   const elapsedHours = (Date.now() - shipSeen.getTime()) / 3600000;
   if (elapsedHours * 60 < STALE_MINUTES) return null;
   const rawSog = Number(vesselState.sog);
@@ -346,13 +346,9 @@ function normalizePosition(feature, cached = false) {
   const incoming = feature.properties || {};
   const definedValues = Object.fromEntries(Object.entries(incoming).filter(([, value]) => value !== undefined && value !== null));
   const props = { ...vesselState, ...definedValues };
+  vesselState = props;
   const seen = props.seen || props.rxtime || props.time || new Date().toISOString();
   if (shipSeen && new Date(seen) < shipSeen) return;
-  if (!cached) {
-    props.noEstimate = false;
-    props.recordType = null;
-  }
-  vesselState = props;
 
   shipPosition = [lat, lon];
   shipSeen = new Date(seen);
@@ -395,7 +391,7 @@ function updatePositionPanel(props, cached) {
   document.getElementById("ship-speed").textContent = Number.isFinite(Number(props.sog)) ? Number(props.sog).toFixed(1) : "—";
   document.getElementById("ship-course").textContent = Number.isFinite(Number(props.cog)) ? Math.round(Number(props.cog)) : "—";
   document.getElementById("ship-draught").textContent = Number.isFinite(Number(props.draught)) ? Number(props.draught).toFixed(1) : "—";
-  document.getElementById("nav-state").textContent = cached ? (props.recordType || "缓存船位") : (navStates[props.nav_status] || "AIS 已更新");
+  document.getElementById("nav-state").textContent = cached ? "缓存船位" : (navStates[props.nav_status] || "AIS 已更新");
 }
 
 function currentPositionName(near) {
@@ -403,7 +399,6 @@ function currentPositionName(near) {
   if (near?.includes("Genoa")) return "热那亚 · 意大利";
   if (near?.includes("Piraeus")) return "比雷埃夫斯 · 希腊";
   if (near?.includes("Singapore")) return "新加坡";
-  if (near?.includes("Qingdao")) return "青岛 · 中国";
   if (near?.includes("Shanghai")) return "上海 · 中国";
   return near || "040E 航线上";
 }
@@ -426,7 +421,7 @@ function updateFreshness() {
     const [lat, lon] = estimatedPosition;
     document.getElementById("coordinates").innerHTML = `${formatCoordinate(lat, "N", "S")}&nbsp;&nbsp;${formatCoordinate(lon, "E", "W")}`;
   } else {
-    document.getElementById("nav-state").textContent = vesselState.recordType || "AIS 已更新";
+    document.getElementById("nav-state").textContent = "AIS 已更新";
     if (shipPosition) {
       const [lat, lon] = shipPosition;
       document.getElementById("coordinates").innerHTML = `${formatCoordinate(lat, "N", "S")}&nbsp;&nbsp;${formatCoordinate(lon, "E", "W")}`;
